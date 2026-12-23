@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff1f4">
+  <meta name="description" content="Kejutan ulang tahun kecil yang dibuat khusus untukmu.">
+  <title>Ada Kejutan Buat Kamu!</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      overflow-x: hidden;
+      color: #563b52;
+      background:
+        radial-gradient(circle at 15% 18%, #ffe0e8 0 8%, transparent 8.5%),
+        radial-gradient(circle at 88% 82%, #e6e2ff 0 11%, transparent 11.5%),
+        linear-gradient(145deg, #fff8ee, #fff0f5 55%, #f3efff);
+      font-family: "Trebuchet MS", Arial, sans-serif;
+    }
+
+    .card {
+      width: min(100%, 560px);
+      padding: clamp(28px, 7vw, 54px);
+      border: 1px solid rgb(255 255 255 / 85%);
+      border-radius: 30px;
+      background: rgb(255 255 255 / 82%);
+      box-shadow: 0 24px 70px rgb(111 72 105 / 15%);
+      text-align: center;
+    }
+
+    .decoration {
+      margin: 0 0 14px;
+      font-size: 46px;
+      line-height: 1;
+    }
+
+    .eyebrow {
+      margin: 0 0 11px;
+      color: #c46b8c;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      color: #774c78;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(32px, 8vw, 48px);
+      font-weight: 500;
+      line-height: 1.12;
+    }
+
+    .intro, .wish {
+      margin: 18px auto 0;
+      max-width: 390px;
+      color: #766777;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    button {
+      margin-top: 26px;
+      padding: 14px 25px;
+      border: 0;
+      border-radius: 999px;
+      color: #fff;
+      background: linear-gradient(110deg, #d9799c, #9b75c5);
+      box-shadow: 0 8px 20px rgb(174 105 157 / 24%);
+      font: 700 16px "Trebuchet MS", Arial, sans-serif;
+      cursor: pointer;
+    }
+
+    button:hover { filter: brightness(1.05); }
+    button:focus-visible { outline: 3px solid #805a9b; outline-offset: 4px; }
+
+    #greeting[hidden] { display: none; }
+
+    .recipient {
+      display: block;
+      margin-top: 8px;
+      color: #d26791;
+      overflow-wrap: anywhere;
+    }
+
+    .footer {
+      margin: 25px 0 0;
+      color: #a18da1;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <p class="decoration" aria-hidden="true">🎂 ✨ 🎈</p>
+    <p class="eyebrow">Sebuah kejutan kecil</p>
+    <h1>Ada kejutan<br>buat kamu!</h1>
+    <p class="intro">Seseorang mengirimkan ucapan spesial. Tekan tombolnya, ya!</p>
+    <button id="open-greeting" type="button">Buka kejutan</button>
+
+    <section id="greeting" aria-live="polite" hidden>
+      <p class="decoration" aria-hidden="true">🎉 🎂 🎁</p>
+      <h1>Selamat Ulang Tahun!<span class="recipient" id="recipient"></span></h1>
+      <p class="wish">Semoga hari ini penuh tawa, hal-hal baik, dan semua yang bikin kamu bahagia. Semoga harapanmu satu per satu jadi nyata. 💖</p>
+      <p class="footer">Dikirim dengan sayang ✨</p>
+    </section>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const recipient = params.get("nama")?.trim() || "Engjelika Anggraini";
+
+    document.getElementById("recipient").textContent = recipient;
+    document.getElementById("open-greeting").addEventListener("click", () => {
+      document.getElementById("greeting").hidden = false;
+      document.getElementById("open-greeting").hidden = true;
+    });
+  </script>
+</body>
+</html>
